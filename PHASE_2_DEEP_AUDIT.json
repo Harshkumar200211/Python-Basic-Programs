@@ -1,0 +1,147 @@
+{
+  "structure": {
+    "files": 200,
+    "numbering_complete": true,
+    "syntax_pass": 200,
+    "empty_files": [],
+    "filename_comment_mismatch": [],
+    "decode_errors": []
+  },
+  "edge_checks": [
+    {
+      "file": "014_Circle_Area.py",
+      "expected": "Radius cannot be negative",
+      "returncode": 0,
+      "ok": true,
+      "output": "Radius: Radius cannot be negative\n"
+    },
+    {
+      "file": "075_Palindrome_Number.py",
+      "expected": "Enter a non-negative integer",
+      "returncode": 0,
+      "ok": true,
+      "output": "Enter a non-negative integer: Enter a non-negative integer\n"
+    },
+    {
+      "file": "075_Palindrome_Number.py",
+      "expected": "Palindrome",
+      "returncode": 0,
+      "ok": true,
+      "output": "Enter a non-negative integer: Palindrome\n"
+    },
+    {
+      "file": "076_Strong_Number.py",
+      "expected": "Enter a non-negative integer",
+      "returncode": 0,
+      "ok": true,
+      "output": "Enter a non-negative integer: Enter a non-negative integer\n"
+    },
+    {
+      "file": "076_Strong_Number.py",
+      "expected": "Strong number",
+      "returncode": 0,
+      "ok": true,
+      "output": "Enter a non-negative integer: Strong number\n"
+    },
+    {
+      "file": "097_Alphabet_Triangle.py",
+      "expected": "Enter rows from 1 to 26",
+      "returncode": 0,
+      "ok": true,
+      "output": "Rows (1-26): Enter rows from 1 to 26\n"
+    },
+    {
+      "file": "097_Alphabet_Triangle.py",
+      "expected": "A B C",
+      "returncode": 0,
+      "ok": true,
+      "output": "Rows (1-26): A\nA B\nA B C\n"
+    },
+    {
+      "file": "101_Palindromic_Number_Pyramid.py",
+      "expected": "Enter rows from 1 to 9",
+      "returncode": 0,
+      "ok": true,
+      "output": "Rows (1-9): Enter rows from 1 to 9\n"
+    },
+    {
+      "file": "116_Matrix_List.py",
+      "expected": "same number of columns",
+      "returncode": 0,
+      "ok": true,
+      "output": "Number of rows: Row 1: Row 2: All rows must have the same number of columns\n"
+    },
+    {
+      "file": "116_Matrix_List.py",
+      "expected": "must be positive",
+      "returncode": 0,
+      "ok": true,
+      "output": "Number of rows: Number of rows must be positive\n"
+    },
+    {
+      "file": "193_Recursive_Sum.py",
+      "expected": "Enter a non-negative integer",
+      "returncode": 0,
+      "ok": true,
+      "output": "Enter a non-negative integer: Enter a non-negative integer\n"
+    },
+    {
+      "file": "193_Recursive_Sum.py",
+      "expected": "Sum: 15",
+      "returncode": 0,
+      "ok": true,
+      "output": "Enter a non-negative integer: Sum: 15\n"
+    },
+    {
+      "file": "195_Zip_Example.py",
+      "expected": "same number of names and marks",
+      "returncode": 0,
+      "ok": true,
+      "output": "Enter names: Enter corresponding marks: Enter the same number of names and marks\n"
+    },
+    {
+      "file": "197_Regular_Expression.py",
+      "expected": "Invalid regular expression",
+      "returncode": 0,
+      "ok": true,
+      "output": "Enter text: Enter word/pattern to search: Invalid regular expression: unterminated character set at position 0\n"
+    },
+    {
+      "file": "049_Simple_Calculator.py",
+      "expected": "Invalid operator or division by zero",
+      "returncode": 0,
+      "ok": true,
+      "output": "First number: Operator (+,-,*,/): Second number: Result: Invalid operator or division by zero\n"
+    },
+    {
+      "file": "050_Discount_Calculator.py",
+      "expected": "Invalid amount",
+      "returncode": 0,
+      "ok": true,
+      "output": "Purchase amount: Invalid amount\n"
+    },
+    {
+      "file": "072_Prime_Check.py",
+      "expected": "Not prime",
+      "returncode": 0,
+      "ok": true,
+      "output": "Enter an integer: Not prime\n"
+    },
+    {
+      "file": "110_Second_Largest.py",
+      "expected": "At least two distinct values",
+      "returncode": 0,
+      "ok": true,
+      "output": "Enter integers: At least two distinct values are required\n"
+    },
+    {
+      "file": "140_Recursive_Fibonacci.py",
+      "expected": "Enter a value from 0 to 30",
+      "returncode": 0,
+      "ok": true,
+      "output": "Number of terms (0-30): Enter a value from 0 to 30\n"
+    }
+  ],
+  "edge_pass": 19,
+  "edge_total": 19
+}

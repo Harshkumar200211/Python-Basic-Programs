@@ -1,0 +1,10 @@
+{
+  "source_files": 200,
+  "topic_folders": 16,
+  "syntax_pass": 200,
+  "runtime_tested": 200,
+  "runtime_pass": 200,
+  "failures": [],
+  "exact_duplicate_groups": [],
+  "test_scope": "Topic-aware smoke inputs with isolated temporary working directories; not exhaustive output assertions or all edge cases."
+}
