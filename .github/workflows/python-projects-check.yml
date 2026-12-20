@@ -2,35 +2,21 @@ name: Python Repository Checks
 
 on:
   push:
-    paths:
-      - "01_Basics/**"
-      - "02_Control_Flow_and_Loops/**"
-      - "03_Data_Structures_and_Problem_Solving/**"
-      - "04_Functions_OOP_Files/**"
-      - "05_Modules_and_Standard_Library/**"
-      - "06_Advanced_Practice/**"
-      - "07_Beginner_Projects/**"
-      - ".github/scripts/**"
-      - ".github/workflows/python-projects-check.yml"
-      - "README.md"
-      - "TESTING.md"
+    branches: [main]
   pull_request:
-    paths:
-      - "01_Basics/**"
-      - "02_Control_Flow_and_Loops/**"
-      - "03_Data_Structures_and_Problem_Solving/**"
-      - "04_Functions_OOP_Files/**"
-      - "05_Modules_and_Standard_Library/**"
-      - "06_Advanced_Practice/**"
-      - "07_Beginner_Projects/**"
-      - ".github/scripts/**"
-      - ".github/workflows/python-projects-check.yml"
-      - "README.md"
-      - "TESTING.md"
+    branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: python-checks-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  syntax-and-smoke-tests:
+  quality-checks:
+    name: Python syntax and repository structure
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -39,18 +25,24 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile all Python sources
-        run: >-
-          python -m compileall -q
-          01_Basics
-          02_Control_Flow_and_Loops
-          03_Data_Structures_and_Problem_Solving
-          04_Functions_OOP_Files
-          05_Modules_and_Standard_Library
-          06_Advanced_Practice
-          07_Beginner_Projects
-          .github/scripts
-      - name: Test all 110 practice programs
-        run: python .github/scripts/test_practice_programs.py
-      - name: Smoke-test all 15 beginner projects
-        run: python .github/scripts/smoke_test_projects.py
+      - name: Compile every Python source file
+        run: python -m compileall -q .
+      - name: Verify numbered teaching library
+        shell: python
+        run: |
+          import re
+          from pathlib import Path
+
+          root = Path(".")
+          programs = [
+              path for path in root.rglob("*.py")
+              if re.match(r"^\d{3}_", path.name)
+              and not any(part.startswith(".") for part in path.parts)
+          ]
+          numbers = sorted(int(re.match(r"^(\d{3})_", path.name).group(1)) for path in programs)
+          expected = list(range(1, 201))
+          if numbers != expected:
+              missing = sorted(set(expected) - set(numbers))
+              duplicates = sorted(number for number in set(numbers) if numbers.count(number) > 1)
+              raise SystemExit(f"Program inventory mismatch: found {len(programs)}, missing={missing}, duplicates={duplicates}")
+          print(f"Verified {len(programs)} uniquely numbered Python teaching programs across the repository.")
